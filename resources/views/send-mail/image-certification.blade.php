@@ -40,7 +40,9 @@ $infoSendMail = [
         
         @php
             $urlImage = $certificateBackground ?? ($infoSendMail['certification'] ?? null)?->certificateBackground() ?? config('certificates.default_background', 'css/submit-certification/cer.jpg');
-            $mbCourse = strlen($infoSendMail['course']) >= 60 ? "style=bottom:27.4%" : "";
+            $courseText = $certificateCourseTitle ?? (($infoSendMail['title'] ?? '') ?: $infoSendMail['course']);
+            $courseLength = mb_strlen($courseText, 'UTF-8');
+            $courseSize = $courseLength <= 45 ? 44 : ($courseLength <= 85 ? 36 : ($courseLength <= 130 ? 30 : 22));
             $currentDate = date('d/m/Y');
         @endphp
         
@@ -73,8 +75,8 @@ $infoSendMail = [
             <div class="tinh">
                 <p>{{ $infoSendMail['province'] }}</p>
             </div>
-            <div {{ $mbCourse }} class="khoahoc">
-                <p>{{ $certificateCourseTitle ?? ($infoSendMail['title'] ?: $infoSendMail['course']) }}</p>
+            <div class="khoahoc" style="font-size: {{ $courseSize }}px">
+                <p>{{ $courseText }}</p>
             </div>
             @endif
     

@@ -1305,3 +1305,7 @@
 #64 C:\\Users\\DELL\\Downloads\\certificate (1)\\src\\vendor\\phpunit\\phpunit\\phpunit(104): PHPUnit\\TextUI\\Application->run(Array)
 #65 {main}
 "} 
+[2026-11-27 13:35:35] local.ERROR: Maximum execution time of 30 seconds exceeded {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Maximum execution time of 30 seconds exceeded at C:\\Users\\DELL\\Downloads\\certificate (1)\\src\\vendor\\symfony\\mailer\\Transport\\Smtp\\Stream\\AbstractStream.php:48)
+[stacktrace]
+#0 {main}
+"} 
