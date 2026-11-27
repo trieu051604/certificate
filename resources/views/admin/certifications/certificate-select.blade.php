@@ -7,7 +7,7 @@
     <select id="certificate-template-id" name="certificate_template_id" required class="form-control @error('certificate_template_id') is-invalid @enderror">
         <option value="">-- Chọn chứng chỉ --</option>
         @foreach($certificateTemplates as $certificateTemplate)
-            <option value="{{ $certificateTemplate->id }}" data-image="{{ asset($certificateTemplate->background) }}" @selected((string) $selectedTemplateId === (string) $certificateTemplate->id)>
+            <option value="{{ $certificateTemplate->id }}" data-image="{{ asset($certificateTemplate->previewBackground()) }}" @selected((string) $selectedTemplateId === (string) $certificateTemplate->id) data-preview="{{ route('admin.certificate-templates.preview', $certificateTemplate) }}">
                 {{ $certificateTemplate->name }}
             </option>
         @endforeach
@@ -32,7 +32,7 @@
         const imageUrl = selectedOption ? selectedOption.dataset.image : null;
         certificatePreviewLink.hidden = !imageUrl;
         if (imageUrl) {
-            certificatePreviewLink.href = imageUrl;
+            certificatePreviewLink.href = selectedOption.dataset.preview || imageUrl;
             certificatePreviewImage.src = imageUrl;
             certificatePreviewImage.alt = selectedOption.textContent.trim();
         } else {

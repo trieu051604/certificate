@@ -88,6 +88,7 @@ Route::middleware(['auth', 'superAdmin'])->prefix('admin')->group(function () {
     Route::resource('registration-forms', \App\Http\Controllers\Admin\RegistrationFormController::class)->except('show');
     Route::get('certificate-templates', [CertificateTemplateController::class, 'index'])->name('admin.certificate-templates.index');
     Route::get('certificate-templates/create', [CertificateTemplateController::class, 'create'])->name('admin.certificate-templates.create');
+    Route::get('certificate-templates/{certificateTemplate}/preview', [CertificateTemplateController::class, 'preview'])->name('admin.certificate-templates.preview');
     Route::post('certificate-templates', [CertificateTemplateController::class, 'store'])->name('admin.certificate-templates.store');
     Route::patch('certificate-templates/{certificateTemplate}/layout', [CertificateTemplateController::class, 'updateLayout'])->name('admin.certificate-templates.layout');
     Route::delete('certificate-templates/{certificateTemplate}', [CertificateTemplateController::class, 'destroy'])->name('admin.certificate-templates.destroy');

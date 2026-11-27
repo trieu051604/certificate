@@ -57,8 +57,8 @@
                             </select>
                             <button type="submit" class="btn btn-outline-secondary btn-block">Lưu bố cục</button>
                         </form>
-                        <a href="{{ $template['url'] }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-block">
-                            <i class="fas fa-eye mr-1" aria-hidden="true"></i> Xem mẫu chứng chỉ
+                        <a href="{{ route('admin.certificate-templates.preview', $template['id']) }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-block">
+                            <i class="fas fa-eye mr-1" aria-hidden="true"></i> Xem trước PDF
                         </a>
                         @if($template['is_in_use'])
                             <button type="button" class="btn btn-outline-secondary btn-block mt-2" disabled title="Mẫu đang dùng cho bài thi">

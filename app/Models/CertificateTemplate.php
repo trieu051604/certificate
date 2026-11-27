@@ -11,6 +11,11 @@ class CertificateTemplate extends Model
 
     protected $fillable = ['name', 'background', 'width', 'height', 'layout'];
 
+    public function previewBackground(): string
+    {
+        return \App\Services\CertificatePresentation::resolve($this->background, $this->layout ?? 'school')['background'];
+    }
+
     public function courses()
     {
         return $this->hasMany(CertificationTest::class);

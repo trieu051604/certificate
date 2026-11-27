@@ -3,6 +3,7 @@
 return [
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
     'default_background' => 'css/submit-certification/cer.jpg',
+    'completion_background' => 'css/submit-certification/fpt-completion-clean-v2.png',
 
     // These completion templates use editable text instead of labels baked into the image.
     'presentation_overrides' => [
@@ -38,6 +39,7 @@ return [
 HTML,
 
     'layouts' => [
+        'completion' => 'Họ tên – Trường – Tỉnh – Khóa học (mẫu hoàn thành mới)',
         'school' => 'Họ tên – Trường – Tỉnh – Khóa học',
         'organization' => 'Họ tên – Đơn vị – Khóa học (mẫu TEST-AI)',
     ],

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\CertificateTemplate;
+use App\Models\CertificationTest;
+use App\Services\CertificatePdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -18,7 +20,7 @@ class CertificateTemplateController extends Controller
                 'id' => $template->id,
                 'name' => $template->name,
                 'background' => $template->background,
-                'url' => asset($template->background),
+                'url' => asset($template->previewBackground()),
                 'width' => $template->width,
                 'height' => $template->height,
                 'layout' => $template->layout,
@@ -35,6 +37,21 @@ class CertificateTemplateController extends Controller
     public function create()
     {
         return view('admin.certificate-templates.create');
+    }
+
+    public function preview(CertificateTemplate $certificateTemplate)
+    {
+        $course = new CertificationTest([
+            'course' => 'Ứng dụng AI trong giảng dạy cho giáo viên',
+            'certificate_template_id' => $certificateTemplate->id,
+        ]);
+        $course->setRelation('certificateTemplate', $certificateTemplate);
+
+        return app(CertificatePdf::class)->make([
+            'name' => 'Lê Quốc Triệu', 'school' => 'THPT Vĩnh Thạnh', 'province' => 'Bình Định',
+            'course' => $course->course, 'title' => $certificateTemplate->name, 'certification' => $course,
+            'registration_data' => ['unit' => ['label' => 'Đơn vị', 'value' => 'Đơn vị minh họa']],
+        ])->stream('xem-truoc-chung-chi.pdf');
     }
 
     public function store(Request $request)

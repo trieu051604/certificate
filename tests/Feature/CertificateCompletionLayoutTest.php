@@ -64,4 +64,23 @@ class CertificateCompletionLayoutTest extends TestCase
             $this->assertStringContainsString('file://'.str_replace('\\', '/', public_path($background)), $html);
         }
     }
+
+    public function test_explicit_completion_layout_works_with_a_different_uploaded_filename(): void
+    {
+        $info = $this->info('certificate-templates/different-vps-filename.png', 'Ứng dụng AI trong giảng dạy cho giáo viên', 'completion');
+        $pdf = app(CertificatePdf::class)->make($info);
+        $html = $pdf->getDomPDF()->getDom()->saveHTML();
+        $this->assertStringContainsString('fpt-completion-clean-v2.png', $html);
+        $this->assertStringContainsString('class="completion-course"', $html);
+        $this->assertStringNotContainsString('different-vps-filename.png', $html);
+        $this->assertSame('css/submit-certification/fpt-completion-clean-v2.png', $info['certification']->certificateTemplate->previewBackground());
+    }
+
+    public function test_an_incomplete_deployment_reports_the_missing_background(): void
+    {
+        config(['certificates.completion_background' => 'missing-completion-background.png']);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Missing completion certificate background');
+        app(CertificatePdf::class)->make($this->info('css/submit-certification/cer1.jpg', 'Khóa học', 'completion'));
+    }
 }
