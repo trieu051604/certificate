@@ -62,6 +62,8 @@ $infoSendMail = [
                 <div class="certificate-name" style="font-size: {{ $nameSize }}px">{{ mb_strtoupper($infoSendMail['name'], 'UTF-8') }}</div>
                 <div class="certificate-unit" style="font-size: {{ $unitSize }}px">{{ $certificateOrganization ?? '' }}</div>
                 <div class="certificate-course" style="font-size: {{ $courseSize }}px">{{ $courseText }}</div>
+            @elseif (($certificateLayout ?? 'school') === 'completion')
+                @include('send-mail.partials.completion-details')
             @else
             <div class="ngaythang">
                 <p>{{ $currentDate }}</p>

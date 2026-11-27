@@ -12,8 +12,17 @@ class CertificatePdf
         $course = $info['certification'] ?? null;
         $background = $course?->certificateBackground()
             ?? config('certificates.default_background', 'css/submit-certification/cer.jpg');
-        $imagePath = public_path($background);
         $layout = $course?->certificateTemplate?->layout ?? 'school';
+        if (!is_file(public_path($background))) {
+            $background = config('certificates.default_background', 'css/submit-certification/cer.jpg');
+            $layout = 'school';
+        }
+        $presentation = config('certificates.presentation_overrides', [])[$background] ?? null;
+        if ($layout === 'school' && $presentation && is_file(public_path($presentation['background']))) {
+            $background = $presentation['background'];
+            $layout = $presentation['layout'];
+        }
+        $imagePath = public_path($background);
         if (!is_file($imagePath)) {
             $imagePath = public_path(config('certificates.default_background', 'css/submit-certification/cer.jpg'));
             $layout = 'school';

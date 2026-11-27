@@ -4,6 +4,18 @@ return [
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
     'default_background' => 'css/submit-certification/cer.jpg',
 
+    // These completion templates use editable text instead of labels baked into the image.
+    'presentation_overrides' => [
+        'css/submit-certification/cer.jpg' => [
+            'background' => 'css/submit-certification/fpt-completion-clean-v2.png',
+            'layout' => 'completion',
+        ],
+        'certificate-templates/DEMbGoGYIEC32NG2p276gi2wtoy9B8xl9ZPkgXYR.png' => [
+            'background' => 'css/submit-certification/fpt-completion-clean-v2.png',
+            'layout' => 'completion',
+        ],
+    ],
+
     'email_subject' => 'Chứng chỉ hoàn thành khóa học [course] – [name]',
     'email_content' => <<<'HTML'
 <div style="font-family:Arial,sans-serif;color:#222;max-width:680px;margin:0 auto;line-height:1.6;">

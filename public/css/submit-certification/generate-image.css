@@ -76,6 +76,67 @@ body {
   text-transform: uppercase;
 }
 
+/* Completion certificate: editable labels and centered course title. */
+.completion-name {
+  position: absolute;
+  top: 46.2%;
+  left: 12%;
+  width: 76%;
+  text-align: center;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.completion-details {
+  position: absolute;
+  top: 54.8%;
+  left: 36.1%;
+  width: 44%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.completion-details th {
+  width: 23%;
+  padding-right: 40px;
+  text-align: right;
+  font-weight: normal;
+  vertical-align: top;
+}
+
+.completion-details td {
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.completion-course-label {
+  position: absolute;
+  top: 62.5%;
+  left: 25%;
+  width: 13%;
+  text-align: right;
+  font-size: 44px;
+  line-height: 1.45;
+}
+
+.completion-course {
+  position: absolute;
+  top: 62.5%;
+  left: 39%;
+  width: 35%;
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.ngaythang.completion-date p {
+  font-size: 28px;
+}
+
 /* TEST-AI background: the labels are already printed on the image. */
 .certificate-organization .certificate-name {
   position: absolute;
